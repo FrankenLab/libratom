@@ -3,7 +3,7 @@ click-log
 pbr
 treelib
 humanfriendly
-libpff-python-ratom
+libpff-python
 spacy
 sqlalchemy
 enlighten
