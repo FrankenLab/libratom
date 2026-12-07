@@ -8,7 +8,7 @@ Whenever a pull request is submitted or updated it triggers a build in our [CI e
 The first thing you will likely want to do after you've forked libratom and cloned it locally is to set up a development environment. You can follow or adapt the steps below (from the root libratom directory):
 1. Create and activate a virtual environment
     ```
-    python3.12 -m venv .venv
+    python3.15 -m venv .venv
     source .venv/bin/activate
     ```
 2. Make sure pip is up to date
