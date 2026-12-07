@@ -6,14 +6,13 @@ import logging
 from email import policy
 from email.generator import Generator
 from email.parser import Parser
-from importlib import reload
+from importlib import metadata, reload
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple, Union
 
 import requests
 import spacy
 import thinc
-from pkg_resources import load_entry_point
 from requests import HTTPError
 from spacy.language import Language
 
@@ -142,7 +141,22 @@ def load_spacy_model(spacy_model_name: str) -> Optional[Language]:
                 # If we just installed a transformer model along with spacy-transformers in a child process
                 # we need to set up an entry point for spacy-transformers in the current process.
                 # This entry point will be registered as a pipeline factory function by the model's language class.
-                load_entry_point("spacy-transformers", "spacy_factories", "transformer")
+                transformer_entry_point = next(
+                    (
+                        entry_point
+                        for entry_point in metadata.entry_points(
+                            group="spacy_factories", name="transformer"
+                        )
+                        if entry_point.dist
+                        and entry_point.dist.name == "spacy-transformers"
+                    ),
+                    None,
+                )
+                if transformer_entry_point is None:
+                    raise ModuleNotFoundError(
+                        "Unable to find the spacy-transformers entry point"
+                    ) from None
+                transformer_entry_point.load()
 
                 # If Pytorch was also just installed, certain modules that depend on it
                 # may need reloading to work in the current process

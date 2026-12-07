@@ -61,12 +61,15 @@ def cpu_count():
     return psutil.cpu_count(logical=True)
 
 
-@click.group(context_settings=CONTEXT_SETTINGS)
+@click.group(context_settings=CONTEXT_SETTINGS, invoke_without_command=True)
 @click.version_option()
-def ratom():
+@click.pass_context
+def ratom(ctx):
     """
     Main command
     """
+    if ctx.invoked_subcommand is None:
+        click.echo(ctx.get_help())
 
 
 @ratom.command(context_settings=CONTEXT_SETTINGS, short_help="Extract named entities.")

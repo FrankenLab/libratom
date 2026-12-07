@@ -349,7 +349,7 @@ def test_ratom_entities_from_mbox_files(
 def test_ratom_entities_enron_004(
     isolated_cli_runner,
     enron_dataset_part004,
-    en_core_web_sm_3_4_1,  # pylint: disable=unused-argument
+    en_core_web_sm_3_8_0,  # pylint: disable=unused-argument
     params,
     expected,
 ):
@@ -405,7 +405,7 @@ def test_ratom_entities_enron_004(
             .filter_by(name="spacy_model_version")
             .one()
             .value
-            == "3.4.1"
+            == "3.8.0"
         )
 
 
@@ -429,7 +429,7 @@ def test_ratom_entities_enron_004(
 def test_ratom_commands_with_header_fields(
     isolated_cli_runner,
     enron_dataset_part001,
-    en_core_web_sm_3_4_1,  # pylint: disable=unused-argument
+    en_core_web_sm_3_8_0,  # pylint: disable=unused-argument
     command,
     params,
     expected_counts,
@@ -461,7 +461,7 @@ def test_ratom_commands_with_header_fields(
 def test_ratom_entities_eml_files(
     isolated_cli_runner,
     test_eml_files,
-    en_core_web_sm_3_4_1,  # pylint: disable=unused-argument
+    en_core_web_sm_3_8_0,  # pylint: disable=unused-argument
     params,
     expected,
 ):
@@ -473,7 +473,7 @@ def test_ratom_entities_eml_files(
     with db_session_from_cmd_out(result) as session:
 
         # Verify total entity count
-        assert session.query(Entity).count() == 86
+        assert session.query(Entity).count() == 85
 
         # Verify count per entity type
         results = (
@@ -485,17 +485,14 @@ def test_ratom_entities_eml_files(
         assert results
 
         expected_counts = {
-            "CARDINAL": 16,
-            "DATE": 20,
-            "FAC": 1,
-            "GPE": 2,
-            "LAW": 3,
-            "MONEY": 1,
-            "ORG": 4,
-            "PRODUCT": 2,
-            "PERSON": 29,
-            "TIME": 13,
-            "WORK_OF_ART": 5,
+            "CARDINAL": 21,
+            "DATE": 17,
+            "LAW": 1,
+            "ORG": 6,
+            "PERSON": 33,
+            "QUANTITY": 1,
+            "TIME": 5,
+            "WORK_OF_ART": 1,
         }
 
         for entity_type, count in results:

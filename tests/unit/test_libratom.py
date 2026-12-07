@@ -3,8 +3,6 @@ import datetime
 import email
 import hashlib
 import logging
-import os
-import sys
 import textwrap
 from email import message_from_string, policy
 from pathlib import Path
@@ -12,7 +10,6 @@ from tempfile import TemporaryDirectory
 from unittest.mock import DEFAULT, MagicMock, Mock, patch
 
 import pytest
-from github import Github
 
 import libratom
 from libratom.data import MIME_TYPES
@@ -224,24 +221,14 @@ def test_file_report_with_empty_relationship():
     assert file_report.processing_wall_time is None
 
 
-@pytest.mark.skipif(
-    (sys.version_info.major, sys.version_info.minor, sys.version_info.micro)
-    >= (3, 10, 0)
-    and Github(os.environ.get("GITHUB_TOKEN"))
-    .get_repo("pytorch/pytorch")
-    .get_issue(number=66424)
-    .state
-    == "open",
-    reason="https://github.com/pytorch/pytorch/issues/66424",
-)
 @pytest.mark.parametrize(
     "expected_entity_types",
     [{"DATE", "ORG", "PERSON", "QUANTITY"}],
 )
 def test_apply_transformer_model(
-    sample_pst_file, en_core_web_trf_3_4_1, expected_entity_types
+    sample_pst_file, en_core_web_trf_3_8_0, expected_entity_types
 ):
-    model_name = en_core_web_trf_3_4_1.name
+    model_name = en_core_web_trf_3_8_0.name
 
     # Extract a known (short) message
     msg_id = 2112164
@@ -387,25 +374,21 @@ def test_download_files_with_bad_urls():
 def test_utf8_message_with_no_cte_header_as_string():
     # Modified from https://github.com/python/cpython/blob/v3.10.8/Lib/test/test_email/test_email.py#L338
     # Confirm that the text is properly encoded and that an "8bit" CTE is added.
-    msg = textwrap.dedent(
-        """\
+    msg = textwrap.dedent("""\
         MIME-Version: 1.0
         Test if non-ascii messages with no Content-Type nor
         Content-Transfer-Encoding set can be as_string'd:
         Föö bär
-        """
-    )
+        """)
 
-    expected = textwrap.dedent(
-        """\
+    expected = textwrap.dedent("""\
         MIME-Version: 1.0
         content-transfer-encoding: 8bit
 
         Test if non-ascii messages with no Content-Type nor
         Content-Transfer-Encoding set can be as_string'd:
         Föö bär
-        """
-    )
+        """)
 
     assert MboxArchive.format_message(message_from_string(msg)) == expected
 

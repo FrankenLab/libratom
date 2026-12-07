@@ -2,6 +2,7 @@
 """
 Database related utilities
 """
+
 import logging
 from contextlib import contextmanager
 from pathlib import Path
@@ -10,8 +11,7 @@ from typing import ContextManager
 from click.testing import Result
 from sqlalchemy import create_engine
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker
 from sqlalchemy.orm.session import Session
 
 logger = logging.getLogger(__name__)

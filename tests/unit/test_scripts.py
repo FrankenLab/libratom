@@ -23,8 +23,8 @@ def test_validate_media_type_list(cli_runner):
     This test will fail if the media types file is out of date
     """
 
-    with TemporaryDirectory() as tmp_dir, resources.path(
-        data, "media_types.json"
+    with TemporaryDirectory() as tmp_dir, resources.as_file(
+        resources.files(data).joinpath("media_types.json")
     ) as existing_media_types_file:
         new_media_types_file = Path(tmp_dir) / "media_types.json"
 

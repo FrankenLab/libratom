@@ -12,9 +12,9 @@ Python library and supporting utilities to parse and process PST and mbox email 
 
 ## Installation
 
-Libratom requires Python 3.8 or newer, and can be installed from the Python Package Index. Installing with **pip** will automatically install all required dependencies. These dependencies include a version of **libpff** that will be compiled automatically with C tooling during install. A selection of environments we have tested follows:
+Libratom requires Python 3.12 or newer, and can be installed from the Python Package Index. Installing with **pip** will automatically install all required dependencies. These dependencies include a version of **libpff** that will be compiled automatically with C tooling during install. A selection of environments we have tested follows:
 
-*   Ubuntu 18.04LTS, 20.04LTS, and 22.04LTS releases require build-essential, python3, python3-pip, and python3-venv packages
+*   Ubuntu releases require build-essential, Python 3.12, python3-pip, and python3-venv packages
 *   RHEL 9 requires python3, python3-pip, python3-devel, and the Development Tools package group.
 *   macOS 10.14 (and newer) releases require Xcode 11 (or newer), Xcode CLI tools, and Python 3 installed using Homebrew (or your preferred method)
 *   Windows 10/11 releases require Visual Studio Code, Build Tools for Visual Studio, and Python 3 installed using Anaconda 3 (or your preferred method)
@@ -129,10 +129,10 @@ To see a list of available models, type:
 (venv) user@host:~$ ratom model -l
 ```
 
-To install a specific version of an available model, use the -i and --version flags. For example, to install the 3.4.1 version of en\_core\_web\_sm, type:
+To install a specific version of an available model, use the -i and --version flags. For example, to install the 3.8.0 version of en\_core\_web\_sm, type:
 
 ```shell
-(venv) user@host:~$ ratom model -i en_core_web_sm --version 3.4.1
+(venv) user@host:~$ ratom model -i en_core_web_sm --version 3.8.0
 ```
 
 Note that a request to install a specific version will replace any existing version of that model, even if the existing version is newer.
@@ -215,7 +215,7 @@ Download and run the Build Tools for Visual Studio 2022 installer from <https://
 
 In the Workloads tab, check the box for "C++ build tools". Click the Install button at the bottom right of the window. Once you see "Installation Succeeded!", close the window.
 
-Visit <https://www.anaconda.com/products/individual> to download and install the 64-bit Python 3.8 or Python 3.9 Anaconda distribution. Find and double-click the downloaded executable and follow the prompts, accepting all default selections.
+Visit <https://www.anaconda.com/products/individual> to download and install the 64-bit Python 3.12 Anaconda distribution. Find and double-click the downloaded executable and follow the prompts, accepting all default selections.
 
 Open the Windows Start Menu, select Anaconda3 (64-bit) and click "Anaconda Prompt (Anaconda3)".
 
@@ -275,45 +275,45 @@ You may need to run the following to agree to the Xcode/iOS licence (requires ad
 user-macbook:~ user$ sudo xcodebuild -license
 ```
 
-Follow the instructions at the link below to check your system and install Python 3 if needed:
+Follow the instructions at the link below to check your system and install Python 3.12 if needed:
 
 <https://installpython3.com/mac/>
 
-Next, create a new Python 3 virtual environment. Use the instructions in the previous link or create and activate one in your home directory with the following commands:
+Next, create a new Python 3.12 virtual environment. Use the instructions in the previous link or create and activate one in your home directory with the following commands:
 
 ```shell
-user-macbook:~ user$ python3 -m venv venv
-user-macbook:~ user$ source venv/bin/activate
+user-macbook:~ user$ python3.12 -m venv .venv
+user-macbook:~ user$ source .venv/bin/activate
 ```
 
 Follow the remaining instructions in the Installation section at the top of this README to upgrade pip and install libratom.
 
 ### Ubuntu environment setup
 
-To install and test this software in a new Python virtual environment in Ubuntu 18.04LTS or newer:
+To install and test this software in a new Python 3.12 virtual environment on Ubuntu:
 
-Make sure Python 3.8 or newer, python3-pip, python3-venv, and build-essential are installed. Open a terminal and type the following command:
+Make sure Python 3.12, python3-pip, python3-venv, and build-essential are installed. Open a terminal and type the following command:
 
 ```shell
-sudo apt install build-essential python3 python3-pip python3-venv
+sudo apt install build-essential python3.12 python3-pip python3-venv
 ```
 
 Create and activate a Python virtual environment:
 
 ```shell
-python3 -m venv venv
-source venv/bin/activate
+python3.12 -m venv .venv
+source .venv/bin/activate
 ```
 
 Follow the remaining instructions in the Installation section at the top of this README to upgrade pip and install libratom.
 
 ### RHEL environment setup
 
-These instructions use the *DNF* package manager, and have been tested in RHEL 9. In RHEL 9, you will need to install the python3-pip and python3 devel packages. In a terminal, run the following commands:
+These instructions use the *DNF* package manager, and have been tested in RHEL 9. In RHEL 9, you will need to install the Python 3.12, python3-pip, and python3-devel packages. In a terminal, run the following commands:
 
 ```shell
 sudo dnf install python3-pip
-sudo dnf install python3-devel
+sudo dnf install python3.12 python3-devel
 ```
 
 Reply "y" if prompted during the installations. Next, you'll need to install some development tools, particularly a C compiler. There are several ways to do this, but the simplest is to install the Development Tools group:
@@ -325,8 +325,8 @@ sudo dnf group install "Development Tools"
 Create and activate a Python virtual environment:
 
 ```shell
-python3 -m venv venv
-source venv/bin/activate
+python3.12 -m venv .venv
+source .venv/bin/activate
 ```
 
 Once you have completed these installs, follow the remaining instructions at the top of this README to upgrade pip and install libratom.
